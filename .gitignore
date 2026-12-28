@@ -5,3 +5,4 @@ release
 .DS_Store
 firebase-applet-config.json
 .env*
+backups/
