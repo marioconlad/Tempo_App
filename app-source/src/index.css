@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+/* dark: utilities follow the .dark class that Tempo sets (system / light / dark), not only the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-light-lilac: #DCD3F0;
+    --bg-light-blue: #CFE0F5;
+    --bg-light-grey: #E2E4E9;
+    
+    --bg-dark-lilac: #2A2640;
+    --bg-dark-blue: #1E2B40;
+    --bg-dark-grey: #1C1C1E;
+    
+    --apple-blue: #0A84FF;
+    --apple-red: #FF3B30;
+    
+    /* Text variables strictly following specification */
+    --text-primary: #1C1C1E;
+    --text-secondary: #6E6E73;
+    --text-tertiary: #8E8E93;
+    
+    --hairline-light: rgba(60, 60, 67, 0.12);
+    --hairline-dark: rgba(255, 255, 255, 0.12);
+  }
+
+  .dark, html.dark {
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1A6;
+    --text-tertiary: #8E8E93;
+  }
+
+  html {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #F7F7F9;
+    color: var(--text-primary);
+  }
+
+  .dark body, html.dark body {
+    background-color: #161618;
+    color: var(--text-primary);
+  }
+
+  /* Native inputs, selects and options ensure proper contrast in dark mode */
+  input, select, textarea {
+    color: var(--text-primary);
+  }
+  
+  option {
+    background-color: #FFFFFF;
+    color: #1C1C1E;
+  }
+
+  .dark option, html.dark option {
+    background-color: #2C2C2E;
+    color: #F5F5F7;
+  }
+}
+
+/* Apple Checkbox (18px round tactile control) */
+.apple-checkbox {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(60, 60, 67, 0.35);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+.apple-checkbox:hover {
+  border-color: #0A84FF;
+}
+.dark .apple-checkbox, html.dark .apple-checkbox {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+.apple-checkbox.checked {
+  background-color: #0A84FF;
+  border-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+/* Apple Dropzone active highlight (full container, inset outline, non-clipped) */
+.apple-drop-active {
+  outline: 2px solid #0A84FF !important;
+  outline-offset: -2px !important;
+  background-color: rgba(10, 132, 255, 0.10) !important;
+}
+
+/* Minimal surfaces: borderless cards, large radius, a very soft shadow (light) or a lighter fill (dark) */
+.apple-panel {
+  background-color: #FFFFFF;
+  border: none;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.055);
+  border-radius: 22px;
+}
+.dark .apple-panel, html.dark .apple-panel {
+  background-color: #242426;
+  border: none;
+  box-shadow: none;
+}
+
+.apple-subpanel {
+  background-color: rgba(60, 60, 67, 0.04);
+  border: none;
+  border-radius: 16px;
+}
+.dark .apple-subpanel, html.dark .apple-subpanel {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: none;
+}
+
+/* Hairline Dividers */
+.apple-divider {
+  border-color: rgba(60, 60, 67, 0.12);
+}
+.dark .apple-divider, html.dark .apple-divider {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Segmented Pill Navigation */
+.apple-segmented-pill {
+  background-color: rgba(60, 60, 67, 0.06);
+  border: none;
+  box-shadow: none;
+  border-radius: 9999px;
+}
+.dark .apple-segmented-pill, html.dark .apple-segmented-pill {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Flatten decoration everywhere: no glass blur, calmer shadows */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.shadow-xs, .shadow-sm, .shadow-md, .shadow-lg {
+  box-shadow: none !important;
+}
+
+/* Apple Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Electron: the header bar drags the window; controls inside it stay clickable */
+.app-drag { -webkit-app-region: drag; }
+.app-drag button,
+.app-drag input,
+.app-drag select,
+.app-drag a,
+.app-drag nav,
+.app-drag [role='button'] { -webkit-app-region: no-drag; }
+
+/* No crooked focus outlines: a soft grey halo follows the element's own corners */
+button:focus, [role="button"]:focus, input:focus, textarea:focus, select:focus { outline: none; }
+button:focus-visible, [role="button"]:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(120, 120, 128, 0.18); }
+
+/* Pink of the Mind item in the top navigation (Tailwind pink-500), same in light and dark */
+:root { --accent-mind: #EC4899; }
+:root.dark, .dark { --accent-mind: #EC4899; }
+
+/* ---- Project notes (document-style editor) ---- */
+.tempo-note h1 { font-size: 1.45em; font-weight: 700; margin: 1.1em 0 0.35em; letter-spacing: -0.01em; }
+.tempo-note h2 { font-size: 1.15em; font-weight: 650; margin: 1em 0 0.3em; }
+.tempo-note p, .tempo-note div { margin: 0.25em 0; }
+.tempo-note ul { list-style: disc; padding-left: 1.5em; margin: 0.4em 0; }
+.tempo-note ol { list-style: decimal; padding-left: 1.5em; margin: 0.4em 0; }
+.tempo-note li { margin: 0.15em 0; }
+.tempo-note blockquote { border-left: 3px solid rgba(120,120,128,.35); padding-left: 0.9em; color: var(--text-secondary); margin: 0.6em 0; }
+.tempo-note hr { border: 0; border-top: 1px solid rgba(120,120,128,.25); margin: 1.2em 0; }
+.tempo-note b, .tempo-note strong { font-weight: 650; }
+.tempo-note:empty::before, .tempo-note > p:only-child > br:only-child::after { content: ''; }
+
+/* ---- Flat, Notion-style canvas: every page sits on one plain sheet (the sidebar keeps its box) ---- */
+main.tempo-canvas { background: #FFFFFF; border-radius: 14px; }
+.dark main.tempo-canvas, html.dark main.tempo-canvas { background: #191919; }
+main.tempo-canvas .apple-panel {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+main.tempo-canvas .apple-subpanel { background-color: transparent !important; border-radius: 0 !important; }
+main.tempo-canvas h1, main.tempo-canvas h2, main.tempo-canvas h3 { font-weight: 700; letter-spacing: -0.01em; }
+.tempo-note h3 { font-size: 1.05em; font-weight: 650; margin: 0.9em 0 0.25em; }
+.tempo-note a { color: #0A84FF; text-decoration: underline; text-underline-offset: 2px; }
+.tempo-note code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: rgba(135,131,120,.15); color: #D70015; font-weight: 600; padding: 0.1em 0.35em; border-radius: 4px; }
+.tempo-note pre { background: rgba(135,131,120,.1); border-radius: 6px; padding: 0.9em 1em; overflow-x: auto; margin: 0.6em 0; }
+.tempo-note pre code { background: none; color: inherit; padding: 0; }
+.tempo-note table { border-collapse: collapse; margin: 0.8em 0; font-size: 0.95em; }
+.tempo-note th, .tempo-note td { border: 1px solid rgba(120,120,128,.25); padding: 0.4em 0.7em; text-align: left; vertical-align: top; }
+.tempo-note th { font-weight: 400; }
+.tempo-note span.tnote { background: rgba(255, 196, 0, 0.13); border-bottom: 2px solid rgba(245, 184, 0, 0.55); cursor: pointer; }
+.tempo-note span.tnote.on { background: rgba(255, 196, 0, 0.32); }
+.tempo-note mark { background: rgba(255, 212, 0, 0.35); color: inherit; }
+/* top bar tabs: no focus box after clicking */
+.tab-btn:focus-visible { box-shadow: none !important; }
+/* flattened panels sit on the page margin: no extra side padding */
+main.tempo-canvas .apple-panel { padding-left: 0 !important; padding-right: 0 !important; }
+/* coloured tag chips in notes */
+.tchip { display: inline-flex; align-items: center; padding: 0 0.45em; margin: 0 0.1em; border-radius: 5px; font-size: 0.9em; line-height: 1.55; font-weight: 500; white-space: nowrap; vertical-align: baseline; cursor: pointer; user-select: none;
+  color: var(--tc, #8E8E93); background: color-mix(in srgb, var(--tc, #8E8E93) 16%, transparent); }
+.tchip:hover { background: color-mix(in srgb, var(--tc, #8E8E93) 26%, transparent); }
+
+/* One font everywhere: Helvetica (code in notes stays monospaced) */
+html, body, button, input, textarea, select, .font-mono, .font-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
+.tempo-note code, .tempo-note pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+/* No all-caps text anywhere */
+.uppercase { text-transform: none !important; }
+/* No visible scrollbars: everything still scrolls with trackpad and wheel */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ---- No blue text: accents become bold black (white in dark mode). Filled buttons keep their colour. ---- */
+.text-\[\#0A84FF\], .text-blue-500, .text-blue-600, .dark .dark\:text-blue-400, .dark .dark\:text-blue-300 {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+/* selected rows (sidebar etc.): light grey instead of light blue */
+[class*="bg-[rgba(10,132,255,0.12)]"] { background-color: rgba(120, 120, 128, 0.14) !important; }
+
+/* ---- Toggles (Week/Month, Hours/Tasks, Weekly/Monthly): no pill, active = bold black, others grey ---- */
+.apple-segmented-pill { background: transparent !important; box-shadow: none !important; padding: 0 !important; gap: 0.9rem; }
+.apple-segmented-pill > button {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0.25rem 0 !important;
+  color: #8E8E93 !important;
+  font-weight: 500;
+}
+.apple-segmented-pill > button[class*="bg-white"],
+.apple-segmented-pill > button[aria-pressed="true"] { color: var(--text-primary) !important; font-weight: 700 !important; }
+.apple-segmented-pill { margin-left: 1.25rem; }
+
+/* Find in notes */
+::highlight(tfind) { background-color: rgba(255, 214, 10, 0.35); }
+::highlight(tfind-cur) { background-color: rgba(255, 149, 0, 0.55); }
+
+/* Pictures in notes */
+.tempo-note img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0.4em 0; }
+
+/* Pop-up windows opened from inside a page keep their white card (the flat-page rules above must not reach them) */
+main.tempo-canvas .fixed.inset-0 .apple-panel {
+  background: #FFFFFF !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18) !important;
+  padding-left: 1.75rem !important;
+  padding-right: 1.75rem !important;
+}
+.dark main.tempo-canvas .fixed.inset-0 .apple-panel, html.dark main.tempo-canvas .fixed.inset-0 .apple-panel { background: #242426 !important; }
+
+/* Archive celebration */
+@keyframes tempo-pop { 0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+@keyframes tempo-check { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 75% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0; } }
+.tempo-pop { position: fixed; z-index: 9999; pointer-events: none; font-size: 30px; animation: tempo-pop 1.6s cubic-bezier(.2,.7,.3,1) forwards; }
+.tempo-check { position: fixed; left: 50%; top: 45%; z-index: 9999; pointer-events: none; font-size: 84px; animation: tempo-check 1.5s ease forwards; }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo: a day, step by step</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--card:light-dark(#f6f8fb,#171b23);--hub:light-dark(#0b4f8a,#5aa2e6);--ai:light-dark(#c1121f,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:36px;line-height:1.05;margin:0 0 6px;font-weight:600}
+p.lead{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+svg text{fill:currentColor;font-family:Georgia,serif}
+.node rect,.node circle{fill:var(--card);stroke:currentColor;stroke-width:1.2;transition:opacity .3s}
+.node{transition:opacity .3s}
+.dim .node{opacity:.35}.dim .node.on{opacity:1}.node.on rect,.node.on circle{stroke:var(--hub);stroke-width:3}
+.t{font-size:14px;font-weight:600}.s{font-size:12px;fill:var(--mut)}.l{font-size:11.5px;fill:var(--mut);font-style:italic}
+#n-today circle{fill:var(--hub);fill-opacity:.12;stroke:var(--hub);stroke-width:2.5}
+#n-rep rect{fill:var(--hub);stroke:none}#n-rep text{fill:#fff}#n-rep .s{fill:#dbe8f6}
+#n-menu rect{stroke-dasharray:5 4}
+.edge{stroke:var(--hub);stroke-width:2.2;fill:none;transition:opacity .3s}
+.dim .edge{opacity:.12}.dim .edge.on{opacity:1;stroke-dasharray:7 6;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media(prefers-reduced-motion:reduce){.dim .edge.on{animation:none}}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;font-size:15px;padding:10px 18px;min-height:44px;border-radius:8px;border:1.5px solid var(--hub);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--hub);color:#fff}button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.dots{display:flex;gap:6px;margin-left:auto}.dots i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent);cursor:pointer}.dots i.on{background:var(--hub)}
+.cap{border-left:4px solid var(--hub);padding:4px 0 4px 14px;max-width:75ch;min-height:84px}
+.cap h2{font-size:22px;margin:0 0 4px}.cap p{margin:0}
+</style></head><body><main>
+<h1>Tempo: a day, step by step</h1>
+<p class="lead">Press Next. Blue lines show what moves between pages at each moment of a day. Step 8 shows the full network.</p>
+<div class="scroll">
+<svg id="map" viewBox="0 0 1200 670" role="img" aria-label="Today at the centre of Tempo, linked to Projects, Calendar and Mind. Finished work flows into Report, which sends insights back to Today. Import and backup live in a menu.">
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--hub)"/></marker>
+</defs>
+
+<g class="node" id="n-you"><rect x="480" y="14" width="240" height="52" rx="26"/><text class="t" x="600" y="36" text-anchor="middle">You</text><text class="s" x="600" y="54" text-anchor="middle">type · ask · tick done</text></g>
+<g class="node" id="n-today"><circle cx="600" cy="300" r="105"/><text class="t" x="600" y="258" text-anchor="middle" style="font-size:22px">Today</text><text class="s" x="600" y="284" text-anchor="middle">agent</text><text class="s" x="600" y="302" text-anchor="middle">next 3 tasks · events</text><text class="s" x="600" y="320" text-anchor="middle">quick mood · habits</text><text class="s" x="600" y="338" text-anchor="middle">one insight</text></g>
+<g class="node" id="n-proj"><rect x="130" y="150" width="240" height="84" rx="10"/><text class="t" x="250" y="180" text-anchor="middle">Projects</text><text class="s" x="250" y="200" text-anchor="middle">list · board · pages</text><text class="s" x="250" y="217" text-anchor="middle">Gantt · dependencies</text></g>
+<g class="node" id="n-cal"><rect x="830" y="150" width="240" height="84" rx="10"/><text class="t" x="950" y="180" text-anchor="middle">Calendar</text><text class="s" x="950" y="200" text-anchor="middle">time blocks</text><text class="s" x="950" y="217" text-anchor="middle">Apple Calendar sync</text></g>
+<g class="node" id="n-mind"><rect x="830" y="370" width="240" height="84" rx="10"/><text class="t" x="950" y="400" text-anchor="middle">Mind</text><text class="s" x="950" y="420" text-anchor="middle">check-in · thought tools</text><text class="s" x="950" y="437" text-anchor="middle">mood history</text></g>
+<g class="node" id="n-menu"><rect x="130" y="370" width="240" height="84" rx="10"/><text class="t" x="250" y="400" text-anchor="middle">Menu</text><text class="s" x="250" y="420" text-anchor="middle">import files · backup</text><text class="s" x="250" y="437" text-anchor="middle">export .ics · settings</text></g>
+<g class="node" id="n-rep"><rect x="130" y="540" width="940" height="92" rx="12"/><text x="600" y="578" text-anchor="middle" style="font-size:17px;font-weight:600">Report: the backend</text><text class="s" x="600" y="604" text-anchor="middle">done tasks · logged time · mood history · habits · archived projects · agent log</text></g>
+
+<path class="edge" id="e-you" d="M600 66V193" marker-end="url(#m)"/>
+<path class="edge" id="e-proj-in" d="M374 205L498 262" marker-end="url(#m)"/>
+<path class="edge" id="e-proj-out" d="M374 222L492 282" marker-start="url(#m)"/>
+<path class="edge" id="e-cal-in" d="M826 205L702 262" marker-end="url(#m)"/>
+<path class="edge" id="e-cal-out" d="M826 222L708 282" marker-start="url(#m)"/>
+<path class="edge" id="e-mind-out" d="M826 400L690 345" marker-start="url(#m)"/>
+<path class="edge" id="e-mind-in" d="M690 362L826 420" marker-end="url(#m)"/>
+<path class="edge" id="e-menu" d="M374 410L506 345" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-rep-down" d="M575 405V538" marker-end="url(#m)"/>
+<path class="edge" id="e-rep-up" d="M625 538V405" marker-end="url(#m)"/>
+<path class="edge" id="e-proj-rep" d="M130 200H80V586H128" marker-end="url(#m)"/>
+<path class="edge" id="e-mind-rep" d="M1070 412H1120V586H1072" marker-end="url(#m)"/>
+
+<path class="edge" id="e-proj-cal" d="M374 168H826" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-cal-mind" d="M950 234V368" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-menu-proj" d="M250 236V368" marker-start="url(#m)" marker-end="url(#m)"/>
+<text class="l" x="480" y="160" text-anchor="middle">tasks ⇄ time blocks</text>
+<text class="l" x="958" y="305">meetings ⇄ mood</text>
+<text class="l" x="258" y="305">imports → tasks</text>
+<text class="l" x="610" y="130">capture</text>
+<text class="l" x="425" y="228" transform="rotate(25 425 228)" text-anchor="middle">next tasks / new items</text>
+<text class="l" x="775" y="228" transform="rotate(-25 775 228)" text-anchor="middle">events / moves</text>
+<text class="l" x="565" y="480" text-anchor="end">done items</text>
+<text class="l" x="635" y="480">insights back</text>
+<text class="l" x="68" y="400" text-anchor="middle" transform="rotate(-90 68 400)">done counts</text>
+</svg></div>
+
+<div class="bar"><button id="prev">Back</button><button id="next" class="p">Next</button><button id="play">Play</button><div class="dots" id="dots"></div></div>
+<div class="cap" aria-live="polite"><h2 id="ct"></h2><p id="cp"></p></div>
+
+<script>
+{
+const steps=[
+{t:'Start: everything is connected',p:'Today sits in the middle. Projects, Calendar and Mind are the pages where you manage one thing in depth. Report is where finished work is kept.',n:[],e:[]},
+{t:'Morning: Today opens',p:'It pulls your next 3 tasks from Projects, today\'s meetings from Calendar and one insight from Report (for example: "Thursday is overloaded"). One page, no clicking around.',n:['n-today','n-proj','n-cal','n-rep'],e:['e-proj-in','e-cal-in','e-rep-up']},
+{t:'Capture: you type one line',p:'"Review DCF model Friday 2h #MBA". The agent reads it, checks the date and project, shows a preview. When you approve, it lands in Projects and gets a time block in Calendar.',n:['n-you','n-today','n-proj','n-cal'],e:['e-you','e-proj-out','e-cal-out']},
+{t:'Work: you tick something done',p:'You tick it on Today. Projects updates its done count and the item moves into Report, with the time it took.',n:['n-you','n-today','n-proj','n-rep'],e:['e-you','e-proj-out','e-rep-down','e-proj-rep']},
+{t:'Midday: quick mood tap',p:'One tap on Today. The detail (thoughts, check-ins, tools) is kept in Mind. Your mood history ends up in Report too.',n:['n-you','n-today','n-mind','n-rep'],e:['e-you','e-mind-in','e-mind-rep']},
+{t:'Planning: Projects shows the Gantt',p:'Start times and "after X" dependencies are drawn in Projects. Moving a bar updates Calendar and the next-3 list on Today.',n:['n-proj','n-today','n-cal'],e:['e-proj-out','e-proj-in','e-cal-out']},
+{t:'Evening: Report looks back',p:'Report adds up the day: tasks done, hours per project, mood trend. It sends one insight back to tomorrow\'s Today.',n:['n-rep','n-today'],e:['e-rep-down','e-rep-up']},
+{t:'The rule: one change ripples everywhere',p:'You move a task to Thursday. Projects shows the new date and its Gantt bar, Calendar moves the time block (and Apple Calendar), Today\'s next-3 list reorders, Report logs the move. Nobody copies anything: every page reads the same data, so one edit shows up on all of them at once.',n:['n-proj','n-cal','n-today','n-rep','n-mind','n-menu'],e:['e-proj-cal','e-proj-in','e-proj-out','e-cal-in','e-cal-out','e-rep-down','e-rep-up','e-proj-rep','e-cal-mind','e-mind-in','e-mind-out','e-mind-rep','e-menu-proj','e-menu']},
+{t:'Rarely: Menu',p:'Importing a PDF or .ics, making a backup and settings live in the menu, not in a page you see daily. Imported items go through Today\'s agent like any capture.',n:['n-menu','n-today'],e:['e-menu']}
+];
+let i=0,timer=null;const $=id=>document.getElementById(id),svg=$('map');
+$('dots').innerHTML=steps.map((_,k)=>`<i data-k="${k}"></i>`).join('');
+function show(k){i=(k+steps.length)%steps.length;const s=steps[i];
+ svg.classList.toggle('dim',s.n.length>0);
+ svg.querySelectorAll('.node,.edge').forEach(el=>el.classList.toggle('on',s.n.includes(el.id)||s.e.includes(el.id)));
+ $('ct').textContent=(i+1)+'. '+s.t;$('cp').textContent=s.p;
+ document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';}
+$('next').onclick=()=>{stop();show(i+1)};$('prev').onclick=()=>{stop();show(i-1)};
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';timer=setInterval(()=>show(i+1),4500)};
+$('dots').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){stop();show(+k)}};
+show(0);
+}
+</script>
+</main></body></html>

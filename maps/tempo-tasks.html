@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo: one task, logged time</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--card:light-dark(#f6f8fb,#171b23);--hub:light-dark(#0b4f8a,#5aa2e6);--ok:light-dark(#1b7a43,#5cc98a);--line:color-mix(in srgb,var(--ink) 16%,transparent)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:600}
+h2{font-size:20px;margin:28px 0 8px;font-weight:600}
+.lead,.sm{color:var(--mut)}.lead{margin:0 0 16px;max-width:70ch}.sm{font-size:14px}
+.set{display:flex;gap:14px;flex-wrap:wrap;align-items:end;background:var(--card);padding:14px;border-radius:12px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+input{font:inherit;font-size:16px;padding:8px 10px;min-height:44px;width:120px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input.w{width:190px}
+button{font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border-radius:8px;border:1.5px solid var(--hub);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--hub);color:#fff}button:focus-visible,input:focus-visible{outline:3px solid var(--hub);outline-offset:2px}
+.task{margin-top:18px;border:2px solid var(--hub);border-radius:12px;padding:16px}
+.task b.n{font-size:20px}
+.track{height:16px;border-radius:8px;background:var(--line);margin:12px 0 6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.log{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.hist{margin:10px 0 0;padding:0;list-style:none;font-size:14px}.hist li{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.hist button{min-height:28px;padding:0 8px;font-size:13px;margin-left:auto}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slot{border:1.5px solid var(--hub);border-radius:8px;padding:8px 10px;background:color-mix(in srgb,var(--hub) 10%,transparent);font-size:14px}
+.sink{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.sink div{background:var(--card);border-radius:10px;padding:12px;border-top:3px solid var(--hub)}.sink h3{margin:0 0 4px;font-size:16px}
+.gantt{display:grid;gap:6px;margin-top:8px}
+.gr{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px;font-size:14px}
+.gt{height:22px;border-radius:5px;background:var(--line);position:relative;overflow:hidden;display:flex}
+.gt i{display:block;height:100%}.gl{background:var(--ok)}.gp{background:color-mix(in srgb,var(--hub) 35%,transparent);border-right:1px solid var(--hub)}.gn{background:color-mix(in srgb,var(--ink) 30%,transparent)}
+</style></head><body><main>
+<h1>One task, your own unit, time logged on it</h1>
+<p class="lead">No "part 4, part 5, part 6" tasks. One task holds the total and what you have worked so far. Log work, leave it unfinished, come back later. Everything else is worked out from what is left.</p>
+
+<div class="set">
+<label>Task name<input class="w" type="text" id="name" value="SQL fundamentals"></label>
+<label>Total amount<input type="number" id="total" value="9" min="0.25" step="0.25"></label>
+<label>Your unit<input type="text" id="unit" value="hours"></label>
+<label>Booking slot (same unit)<input type="number" id="slot" value="1.5" min="0.25" step="0.25"></label>
+<label>Book from<input type="date" id="start" value="2026-12-21"></label>
+<label>Time of day<input type="time" id="tod" value="18:00"></label>
+</div>
+
+<div class="task">
+<b class="n" id="tname"></b> <span class="sm" id="tinfo"></span>
+<div class="track"><i id="bar"></i></div>
+<div id="stat"></div>
+<div class="log">
+<label>Log work done<input type="number" id="amt" value="1" min="0.25" step="0.25"></label>
+<button class="p" id="add">Log it, keep task open</button>
+<button id="fin">Mark finished</button>
+</div>
+<ul class="hist" id="hist"></ul>
+</div>
+
+<h2>Slots still to book</h2>
+<div class="slots" id="slots"></div>
+<p class="sm">Booked slots are only plans, worked out from what is left. Log 1 hour and the last slot shrinks. Log nothing and the slots stay and slide forward.</p>
+
+<h2>What the other pages see</h2>
+<div class="sink">
+<div><h3>Calendar</h3><span class="sm" id="s-cal"></span></div>
+<div><h3>Gantt and critical path</h3><span class="sm" id="s-gantt"></span></div>
+<div><h3>Home</h3><span class="sm" id="s-home"></span></div>
+<div><h3>Report</h3><span class="sm" id="s-rep"></span></div>
+</div>
+
+<h2>Gantt strip</h2>
+<div class="gantt" id="gantt"></div>
+<p class="sm">Green = logged, blue = still to do, grey = the next task, which waits for this one.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let logs=[],fin=false;
+const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dl=d=>wd[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+const n2=x=>String(Math.round(x*100)/100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function weekdays(start,n){const out=[];const d=new Date(start+'T12:00:00');while(out.length<n){if(d.getDay()%6)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function render(){
+ const tot=+$('total').value||0,uRaw=$('unit').value||'units',u=esc(uRaw),sz=+$('slot').value||1,name=esc($('name').value),tod=$('tod').value;
+ const done=fin?tot:Math.min(tot,logs.reduce((a,l)=>a+l,0)),left=Math.max(0,tot-done),pct=tot?done/tot*100:0;
+ $('tname').textContent=$('name').value;$('tinfo').textContent='· '+n2(tot)+' '+uRaw+' in total';
+ $('bar').style.width=pct+'%';
+ $('stat').innerHTML='<b>'+n2(done)+'</b> of '+n2(tot)+' '+u+' worked · <b>'+n2(left)+'</b> '+u+' left · '+(fin?'finished':'open');
+ $('hist').innerHTML=logs.map((l,i)=>`<li><span>Log ${i+1}</span><span>+${n2(l)} ${u}</span><button data-u="${i}">undo</button></li>`).join('')||'<li class="sm">No work logged yet.</li>';
+ const nS=fin?0:Math.ceil(left/sz-1e-9),D=weekdays($('start').value,nS+2);
+ $('slots').innerHTML=Array.from({length:nS},(_,i)=>`<div class="slot">${dl(D[i])}, ${esc(tod)}<br>${n2(Math.min(sz,left-i*sz))} ${u}</div>`).join('')||'<span class="sm">Nothing to book.</span>';
+ $('s-cal').textContent=nS?nS+' blocks left. Next: '+dl(D[0])+' '+tod+'. The last block is only '+n2(left-(nS-1)*sz)+' '+uRaw+' long.':'No blocks left.';
+ $('s-gantt').textContent=nS?'Bar covers only the '+n2(left)+' '+uRaw+' still open, ending '+dl(D[nS-1])+'. "Final exam prep" is linked to it and starts '+dl(D[nS])+'. Log less, and that date moves.':'Task is out of the plan. "Final exam prep" can start now.';
+ $('s-home').textContent=nS?'Next 3 shows "'+$('name').value+'" with '+n2(left)+' '+uRaw+' left, next slot '+dl(D[0])+'.':'Removed from Next 3.';
+ $('s-rep').textContent=n2(done)+' '+uRaw+' on this task so far, '+logs.length+' log '+(logs.length===1?'entry':'entries')+'. Finished tasks keep their full history here.';
+ $('gantt').innerHTML=`<div class="gr"><span>${name.slice(0,16)}</span><div class="gt"><i class="gl" style="width:${pct}%"></i><i class="gp" style="width:${100-pct}%"></i></div></div><div class="gr"><span>Final exam prep</span><div class="gt"><i style="width:${nS?Math.min(60,nS*10):0}%"></i><i class="gn" style="width:40%"></i></div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target;
+ if(b.id==='add'){const a=+$('amt').value;if(a>0){logs.push(a);fin=false;$('fin').textContent='Mark finished';render()}}
+ else if(b.id==='fin'){fin=!fin;b.textContent=fin?'Reopen':'Mark finished';render()}
+ else if(b.dataset.u!==undefined){logs.splice(+b.dataset.u,1);render()}});
+document.addEventListener('input',e=>{if(e.target.id!=='amt'){if(['total','unit','slot','name','start','tod'].includes(e.target.id))render()}});
+render();
+}
+</script>
+</main></body></html>

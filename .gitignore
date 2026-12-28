@@ -1,0 +1,7 @@
+node_modules
+dist
+release
+*.tgz
+.DS_Store
+firebase-applet-config.json
+.env*

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo map</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--card:light-dark(#f6f8fb,#171b23);--hub:light-dark(#0b4f8a,#5aa2e6);--ai:light-dark(#c1121f,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:600}
+h2{font-size:28px;margin:44px 0 8px;font-weight:600}
+p.lead{color:var(--mut);margin:0 0 20px;max-width:70ch}
+figure{margin:0}.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+svg .b{fill:var(--card);stroke:currentColor;stroke-width:1.2}
+svg .hub{fill:var(--card);stroke:var(--hub);stroke-width:2.5}
+svg .ai{fill:var(--card);stroke:var(--ai);stroke-width:2}
+svg .no{fill:none;stroke:var(--ai);stroke-width:1.6;stroke-dasharray:6 4}
+svg .opt{stroke-dasharray:5 4}
+svg text{fill:currentColor;font-family:Georgia,serif}
+svg .t{font-size:14px;font-weight:600}svg .s{font-size:12px;fill:var(--mut)}svg .h{font-size:13px;font-weight:600;fill:var(--mut)}
+svg .l{font-size:11.5px;fill:var(--mut);font-style:italic}
+svg .ar{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .arh{stroke:var(--hub);stroke-width:2;fill:none}
+svg .ara{stroke:var(--ai);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+svg .halo{stroke:var(--bg);stroke-width:7;fill:none}
+svg .rep{fill:var(--hub);stroke:none}svg .rt{fill:#fff;font-size:16px;font-weight:600}svg .rs{fill:#dbe8f6;font-size:12.5px}
+svg .hc{fill:var(--hub);fill-opacity:.12;stroke:var(--hub);stroke-width:2.5}
+table{border-collapse:collapse;width:100%;max-width:900px;font-size:15px;margin-top:8px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #8884;vertical-align:top}th{color:var(--mut)}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+ul{padding-left:20px;max-width:75ch}li{margin:6px 0}
+b.r{color:var(--ai)}b.h{color:var(--hub)}
+</style></head><body><main>
+<h1>Tempo: Today at the centre</h1>
+<p class="lead">Proposal. Every page is a spoke of Today. Anything you finish drops into Report, and Report sends insights back up to Today.</p>
+<figure><div class="scroll">
+<svg viewBox="0 0 1200 670" role="img" aria-label="Proposed Tempo: Today in the centre, linked both ways to Projects, Calendar, Files and Mind. Finished items flow down into Report, which feeds insights back to Today.">
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--hub)"/></marker>
+</defs>
+<rect class="b" x="480" y="20" width="240" height="52" rx="26"/><text class="t" x="600" y="42" text-anchor="middle">You</text><text class="s" x="600" y="60" text-anchor="middle">quick capture · chat with agent</text>
+<path class="ar" d="M600 72V188" marker-end="url(#b)"/><text class="l" x="608" y="140">everything lands here</text>
+<circle class="hc" cx="600" cy="300" r="110"/>
+<text class="t" x="600" y="262" text-anchor="middle" style="font-size:22px">Today</text>
+<text class="s" x="600" y="286" text-anchor="middle">agent</text>
+<text class="s" x="600" y="304" text-anchor="middle">next 3 tasks · events</text>
+<text class="s" x="600" y="322" text-anchor="middle">mood · habits</text>
+<text class="s" x="600" y="340" text-anchor="middle">one insight</text>
+<rect class="b" x="130" y="150" width="240" height="80" rx="10"/><text class="t" x="250" y="182" text-anchor="middle">Projects</text><text class="s" x="250" y="202" text-anchor="middle">list · board · pages</text>
+<rect class="b" x="830" y="150" width="240" height="80" rx="10"/><text class="t" x="950" y="182" text-anchor="middle">Calendar</text><text class="s" x="950" y="202" text-anchor="middle">time blocks · Apple sync</text>
+<rect class="b" x="130" y="370" width="240" height="80" rx="10"/><text class="t" x="250" y="402" text-anchor="middle">Files</text><text class="s" x="250" y="422" text-anchor="middle">import · backup</text>
+<rect class="b" x="830" y="370" width="240" height="80" rx="10"/><text class="t" x="950" y="402" text-anchor="middle">Mind</text><text class="s" x="950" y="422" text-anchor="middle">check-in · CBT tools</text>
+<path class="arh" d="M374 205L496 262" marker-start="url(#bh)" marker-end="url(#bh)"/><text class="l" x="430" y="212" text-anchor="middle" transform="rotate(25 430 212)">next tasks ⇄ done</text>
+<path class="arh" d="M826 205L704 262" marker-start="url(#bh)" marker-end="url(#bh)"/><text class="l" x="770" y="212" text-anchor="middle" transform="rotate(-25 770 212)">today's events ⇄ moves</text>
+<path class="arh" d="M374 395L496 338" marker-start="url(#bh)" marker-end="url(#bh)"/><text class="l" x="430" y="402" text-anchor="middle" transform="rotate(-25 430 402)">new items in</text>
+<path class="arh" d="M826 395L704 338" marker-start="url(#bh)" marker-end="url(#bh)"/><text class="l" x="770" y="402" text-anchor="middle" transform="rotate(25 770 402)">mood ⇄ day score</text>
+<path class="ar" d="M250 450V556" marker-end="url(#b)"/>
+<path class="ar" d="M950 450V556" marker-end="url(#b)"/>
+<path class="ar" d="M575 410V556" marker-end="url(#b)"/><text class="l" x="567" y="490" text-anchor="end">everything finished</text>
+<path class="arh" d="M625 556V414" marker-end="url(#bh)"/><text class="l" x="633" y="490">insights back: risk, load, streaks</text>
+<rect class="rep" x="130" y="560" width="940" height="84" rx="12"/>
+<text class="rt" x="600" y="595" text-anchor="middle">Report: the backend</text>
+<text class="rs" x="600" y="620" text-anchor="middle">done tasks · logged time · mood history · habits · archived projects · agent log</text>
+</svg></div>
+<figcaption>Today is the only page you need each day. The spokes are where you manage one thing in depth; Report is where everything finished ends up.</figcaption></figure>
+
+<h2>From 7 pages to 5</h2>
+<table><thead><tr><th>New page</th><th>Built from what exists now</th></tr></thead><tbody>
+<tr><td>Today</td><td>Plan page: agent, morning brief, trackers, mood scale</td></tr>
+<tr><td>Projects</td><td>Plan lists + Board + Projects pages (board becomes a toggle)</td></tr>
+<tr><td>Calendar</td><td>Calendar view + Apple Calendar sync</td></tr>
+<tr><td>Mind</td><td>Wellbeing page</td></tr>
+<tr><td>Report</td><td>Analytics + project archive + agent log, plus the missing Gantt</td></tr>
+</tbody></table>
+
+<h2>Now: how the code is wired</h2>
+<figure><div class="scroll">
+<svg viewBox="0 0 1200 600" role="img" aria-label="Current Tempo architecture">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--hub)"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ai)"/></marker>
+</defs>
+<text class="h" x="30" y="44">1 · You type or drop</text>
+<rect class="b" x="30" y="55" width="200" height="46" rx="8"/><text class="t" x="130" y="83" text-anchor="middle">Quick capture bar</text>
+<rect class="b" x="260" y="55" width="200" height="46" rx="8"/><text class="t" x="360" y="83" text-anchor="middle">Plan chat (agent)</text>
+<rect class="b" x="490" y="55" width="200" height="46" rx="8"/><text class="t" x="590" y="75" text-anchor="middle">Drop files</text><text class="s" x="590" y="92" text-anchor="middle">PDF · photo · .ics</text>
+<rect class="b" x="720" y="55" width="200" height="46" rx="8"/><text class="t" x="820" y="75" text-anchor="middle">Mind check-in</text><text class="s" x="820" y="92" text-anchor="middle">mood · thoughts</text>
+<path class="ar" d="M130 101V161" marker-end="url(#a)"/><path class="ar" d="M360 101V161" marker-end="url(#a)"/><path class="ar" d="M590 101V161" marker-end="url(#a)"/><path class="ar" d="M820 101V161" marker-end="url(#a)"/>
+<text class="h" x="30" y="156">2 · Processing</text>
+<rect class="b" x="30" y="165" width="200" height="75" rx="8"/><text class="t" x="130" y="187" text-anchor="middle">Capture pipeline</text><text class="s" x="130" y="205" text-anchor="middle">AI reads → rules backup</text><text class="s" x="130" y="222" text-anchor="middle">→ check → preview</text>
+<rect class="b" x="260" y="165" width="200" height="75" rx="8"/><text class="t" x="360" y="187" text-anchor="middle">Planning agent</text><text class="s" x="360" y="205" text-anchor="middle">AI plan, or code rules</text><text class="s" x="360" y="222" text-anchor="middle">→ check → you approve</text>
+<rect class="b" x="490" y="165" width="200" height="75" rx="8"/><text class="t" x="590" y="187" text-anchor="middle">Import reader</text><text class="s" x="590" y="205" text-anchor="middle">extract items</text><text class="s" x="590" y="222" text-anchor="middle">→ check → you review</text>
+<rect class="b" x="720" y="165" width="200" height="75" rx="8"/><text class="t" x="820" y="187" text-anchor="middle">Mind helpers</text><text class="s" x="820" y="205" text-anchor="middle">thought check</text><text class="s" x="820" y="222" text-anchor="middle">mood of the day</text>
+<rect class="ai" x="960" y="165" width="210" height="75" rx="8"/><text class="t" x="1065" y="187" text-anchor="middle">AI service</text><text class="s" x="1065" y="205" text-anchor="middle">Gemini (main)</text><text class="s" x="1065" y="222" text-anchor="middle">Claude (backup)</text>
+<path class="ara" d="M190 240V258H1065V244" marker-end="url(#aa)"/><path class="ara" d="M420 240V258"/><path class="ara" d="M650 240V258"/><path class="ara" d="M880 240V258"/>
+<text class="l" x="1065" y="278" text-anchor="middle">asks AI with your key</text>
+<path class="halo" d="M320 250V266M550 250V266M780 250V266"/>
+<path class="arh" d="M90 240V296" marker-end="url(#ah)"/><path class="arh" d="M320 240V296" marker-end="url(#ah)"/><path class="arh" d="M550 240V296" marker-end="url(#ah)"/><path class="arh" d="M780 240V296" marker-end="url(#ah)"/>
+<text class="l" x="98" y="284">approved changes</text>
+<rect class="hub" x="30" y="300" width="1140" height="56" rx="10"/>
+<text class="t" x="600" y="322" text-anchor="middle">3 · App memory (AppContext)</text>
+<text class="s" x="600" y="342" text-anchor="middle">tasks · projects · check-ins · logs · undo / redo</text>
+<path class="ar" d="M215 360V411" marker-start="url(#a)" marker-end="url(#a)"/><text class="l" x="210" y="392" text-anchor="end">auto-save</text>
+<path class="ar" d="M600 360V409" marker-end="url(#a)"/><text class="l" x="607" y="392">shows</text>
+<path class="ar" d="M1150 360V411" marker-start="url(#a)" marker-end="url(#a)"/><text class="l" x="1144" y="392" text-anchor="end">sync / files</text>
+<text class="h" x="30" y="404">Saved on your Mac</text>
+<rect class="b" x="30" y="415" width="200" height="50" rx="8"/><text class="t" x="130" y="436" text-anchor="middle">localStorage</text><text class="s" x="130" y="454" text-anchor="middle">tasks, projects, notes</text>
+<rect class="b" x="30" y="475" width="200" height="50" rx="8"/><text class="t" x="130" y="496" text-anchor="middle">IndexedDB</text><text class="s" x="130" y="514" text-anchor="middle">dropped documents</text>
+<rect class="b opt" x="30" y="535" width="200" height="50" rx="8"/><text class="t" x="130" y="556" text-anchor="middle">Firebase (optional)</text><text class="s" x="130" y="574" text-anchor="middle">only if signed in</text>
+<text class="h" x="260" y="404">What you see</text>
+<rect class="b" x="260" y="415" width="155" height="50" rx="8"/><text class="t" x="337" y="436" text-anchor="middle">Plan</text><text class="s" x="337" y="454" text-anchor="middle">chat · lists · brief</text>
+<rect class="b" x="435" y="415" width="155" height="50" rx="8"/><text class="t" x="512" y="436" text-anchor="middle">Board</text><text class="s" x="512" y="454" text-anchor="middle">kanban</text>
+<rect class="b" x="610" y="415" width="155" height="50" rx="8"/><text class="t" x="687" y="436" text-anchor="middle">Calendar</text><text class="s" x="687" y="454" text-anchor="middle">day · week</text>
+<rect class="b" x="785" y="415" width="155" height="50" rx="8"/><text class="t" x="862" y="436" text-anchor="middle">Report</text><text class="s" x="862" y="454" text-anchor="middle">analytics</text>
+<rect class="b" x="260" y="485" width="155" height="50" rx="8"/><text class="t" x="337" y="506" text-anchor="middle">Mind</text><text class="s" x="337" y="524" text-anchor="middle">check-ins · CBT tools</text>
+<rect class="b" x="435" y="485" width="155" height="50" rx="8"/><text class="t" x="512" y="506" text-anchor="middle">Projects</text><text class="s" x="512" y="524" text-anchor="middle">pages · whiteboard</text>
+<rect class="b" x="610" y="485" width="155" height="50" rx="8"/><text class="t" x="687" y="506" text-anchor="middle">Task editor</text><text class="s" x="687" y="524" text-anchor="middle">pop-up windows</text>
+<rect class="no" x="785" y="485" width="155" height="50" rx="8"/><text class="t" x="862" y="506" text-anchor="middle">Gantt / critical path</text><text class="s" x="862" y="524" text-anchor="middle" style="fill:var(--ai)">not built yet</text>
+<text class="h" x="970" y="404">Outside Tempo</text>
+<rect class="b" x="970" y="415" width="200" height="50" rx="8"/><text class="t" x="1070" y="436" text-anchor="middle">Apple Calendar</text><text class="s" x="1070" y="454" text-anchor="middle">two-way, via Mac bridge</text>
+<rect class="b" x="970" y="475" width="200" height="50" rx="8"/><text class="t" x="1070" y="496" text-anchor="middle">Backup file (JSON)</text><text class="s" x="1070" y="514" text-anchor="middle">export · replace · merge</text>
+<rect class="b" x="970" y="535" width="200" height="50" rx="8"/><text class="t" x="1070" y="556" text-anchor="middle">.ics file</text><text class="s" x="1070" y="574" text-anchor="middle">export to calendars</text>
+</svg></div>
+<figcaption>Everything goes through one shared memory (blue). The AI (red) is only asked by the processing parts, and nothing is saved until you approve it.</figcaption></figure>
+<ul>
+<li><b class="r">AI is optional.</b> Capture falls back to rules with no key. "Spread my tasks" and "my day starts at 10" are pure code, no AI.</li>
+<li><b class="h">One hub.</b> Every view reads from App memory; every change goes back into it, so undo/redo works app-wide.</li>
+<li><b class="r">Gantt gap.</b> Start times and "after X" dependencies are already stored on tasks. No screen draws them yet.</li>
+</ul>
+</main></body></html>

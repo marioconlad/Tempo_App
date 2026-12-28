@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo: one organizer, many views</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--card:light-dark(#f6f8fb,#171b23);--hub:light-dark(#0b4f8a,#5aa2e6);--ai:light-dark(#c1121f,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:36px;line-height:1.05;margin:0 0 6px;font-weight:600}
+p.lead{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:780px;height:auto;color:var(--ink)}
+svg text{fill:currentColor;font-family:Georgia,serif}
+.node rect{fill:var(--card);stroke:currentColor;stroke-width:1.2;transition:opacity .3s}
+.node{transition:opacity .3s}
+.dim .node{opacity:.3}.dim .node.on{opacity:1}.node.on rect{stroke:var(--hub);stroke-width:3}
+.t{font-size:14px;font-weight:600}.s{font-size:12px;fill:var(--mut)}.l{font-size:11.5px;fill:var(--mut);font-style:italic}.h{font-size:13px;font-weight:600;fill:var(--mut)}
+#n-home rect{fill:var(--hub);fill-opacity:.14;stroke:var(--hub);stroke-width:2.5}
+#n-scope rect{stroke-dasharray:6 4}
+#n-store rect{fill:var(--hub);stroke:none}#n-store text{fill:#fff}#n-store .s{fill:#dbe8f6}
+.edge{stroke:var(--hub);stroke-width:2.2;fill:none;transition:opacity .3s}
+.dim .edge{opacity:.12}.dim .edge.on{opacity:1;stroke-dasharray:7 6;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media(prefers-reduced-motion:reduce){.dim .edge.on{animation:none}}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;font-size:15px;padding:10px 18px;min-height:44px;border-radius:8px;border:1.5px solid var(--hub);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--hub);color:#fff}button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.dots{display:flex;gap:6px;margin-left:auto}.dots i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent);cursor:pointer}.dots i.on{background:var(--hub)}
+.cap{border-left:4px solid var(--hub);padding:4px 0 4px 14px;max-width:75ch;min-height:96px}
+.cap h2{font-size:22px;margin:0 0 4px}.cap p{margin:0}
+</style></head><body><main>
+<h1>Tempo: one organizer, many views</h1>
+<p class="lead">You start on Home. Areas of your life and your projects are spaces that link to each other. Every view (list, board, calendar, Gantt, report) is a different lens on the same data. Press Next.</p>
+<div class="scroll">
+<svg id="map" viewBox="0 0 1200 700" role="img" aria-label="Home at the top. Below it six spaces: Sport, Mind, Job seeking, Work (MBA), BIDA, Website, linked to their neighbours. Below them a scope filter, five views and one shared data store.">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--hub)"/></marker></defs>
+
+<g class="node" id="n-home"><rect x="400" y="14" width="400" height="84" rx="14"/><text class="t" x="600" y="46" text-anchor="middle" style="font-size:20px">Home</text><text class="s" x="600" y="68" text-anchor="middle">agent · today · next tasks · one insight</text><text class="s" x="600" y="84" text-anchor="middle">the only page you open first</text></g>
+
+<text class="h" x="50" y="176">Spaces: life areas and projects</text>
+<g class="node" id="n-sport"><rect x="50" y="190" width="150" height="76" rx="10"/><text class="t" x="125" y="222" text-anchor="middle">Sport</text><text class="s" x="125" y="242" text-anchor="middle">training · swimming</text></g>
+<g class="node" id="n-mind"><rect x="240" y="190" width="150" height="76" rx="10"/><text class="t" x="315" y="222" text-anchor="middle">Mind</text><text class="s" x="315" y="242" text-anchor="middle">mood · check-ins</text></g>
+<g class="node" id="n-job"><rect x="430" y="190" width="150" height="76" rx="10"/><text class="t" x="505" y="222" text-anchor="middle">Job seeking</text><text class="s" x="505" y="242" text-anchor="middle">applications · CV</text></g>
+<g class="node" id="n-work"><rect x="620" y="190" width="150" height="76" rx="10"/><text class="t" x="695" y="222" text-anchor="middle">Work (MBA)</text><text class="s" x="695" y="242" text-anchor="middle">courses · ENT</text></g>
+<g class="node" id="n-bida"><rect x="810" y="190" width="150" height="76" rx="10"/><text class="t" x="885" y="222" text-anchor="middle">BIDA</text><text class="s" x="885" y="242" text-anchor="middle">course modules</text></g>
+<g class="node" id="n-web"><rect x="1000" y="190" width="150" height="76" rx="10"/><text class="t" x="1075" y="222" text-anchor="middle">Website</text><text class="s" x="1075" y="242" text-anchor="middle">portfolio · Tempo</text></g>
+
+<path class="edge" id="e-h-sport" d="M470 98L150 188" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-h-mind" d="M520 98L330 188" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-h-job" d="M570 98L510 188" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-h-work" d="M630 98L690 188" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-h-bida" d="M680 98L870 188" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-h-web" d="M730 98L1060 188" marker-start="url(#m)" marker-end="url(#m)"/>
+
+<path class="edge" id="e-x1" d="M202 228H238" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-x2" d="M392 228H428" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-x3" d="M582 228H618" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-x4" d="M772 228H808" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="edge" id="e-x5" d="M962 228H998" marker-start="url(#m)" marker-end="url(#m)"/>
+<text class="l" x="600" y="288" text-anchor="middle">any item in one space can be linked to or pulled into any other (not only neighbours)</text>
+
+<g class="node" id="n-scope"><rect x="50" y="310" width="1100" height="52" rx="10"/><text class="t" x="600" y="333" text-anchor="middle">Scope: what are you looking at?</text><text class="s" x="600" y="351" text-anchor="middle">everything · one space · one project · this week</text></g>
+<path class="edge" id="e-sp-scope" d="M600 268V308" marker-start="url(#m)" marker-end="url(#m)"/>
+
+<text class="h" x="50" y="402">Views: same data, different lens</text>
+<g class="node" id="n-list"><rect x="50" y="415" width="200" height="76" rx="10"/><text class="t" x="150" y="447" text-anchor="middle">List</text><text class="s" x="150" y="467" text-anchor="middle">tasks · notes</text></g>
+<g class="node" id="n-kanban"><rect x="275" y="415" width="200" height="76" rx="10"/><text class="t" x="375" y="447" text-anchor="middle">Kanban</text><text class="s" x="375" y="467" text-anchor="middle">status columns</text></g>
+<g class="node" id="n-cal"><rect x="500" y="415" width="200" height="76" rx="10"/><text class="t" x="600" y="447" text-anchor="middle">Calendar</text><text class="s" x="600" y="467" text-anchor="middle">time blocks · Apple sync</text></g>
+<g class="node" id="n-gantt"><rect x="725" y="415" width="200" height="76" rx="10"/><text class="t" x="825" y="447" text-anchor="middle">Gantt</text><text class="s" x="825" y="467" text-anchor="middle">dependencies · critical path</text></g>
+<g class="node" id="n-rep"><rect x="950" y="415" width="200" height="76" rx="10"/><text class="t" x="1050" y="447" text-anchor="middle">Report</text><text class="s" x="1050" y="467" text-anchor="middle">everything finished</text></g>
+<path class="edge" id="e-sc-v" d="M150 364V413M375 364V413M600 364V413M825 364V413M1050 364V413" marker-end="url(#m)"/>
+
+<g class="node" id="n-store"><rect x="50" y="580" width="1100" height="84" rx="12"/><text x="600" y="615" text-anchor="middle" style="font-size:17px;font-weight:600">One data store</text><text class="s" x="600" y="640" text-anchor="middle">tasks · notes · logs · moods · files · links between items. Every view reads and writes here.</text></g>
+<path class="edge" id="e-v-store" d="M150 493V578M375 493V578M600 493V578M825 493V578M1050 493V578" marker-start="url(#m)" marker-end="url(#m)"/>
+<text class="l" x="610" y="540">edit anywhere, it changes everywhere</text>
+</svg></div>
+
+<div class="bar"><button id="prev">Back</button><button id="next" class="p">Next</button><button id="play">Play</button><div class="dots" id="dots"></div></div>
+<div class="cap" aria-live="polite"><h2 id="ct"></h2><p id="cp"></p></div>
+
+<script>
+{
+const S=['n-sport','n-mind','n-job','n-work','n-bida','n-web'],V=['n-list','n-kanban','n-cal','n-gantt','n-rep'];
+const steps=[
+{t:'Start: only Home',p:'You open Tempo and see one page. Everything else is one click away.',n:[],e:[]},
+{t:'Home shows the whole picture',p:'Next tasks from every space, today\'s time blocks, mood, one insight. You can act from here (capture, tick done) without going into anything.',n:['n-home',...S],e:['e-h-sport','e-h-mind','e-h-job','e-h-work','e-h-bida','e-h-web']},
+{t:'Spaces are connected',p:'Sport connects to Mind, Mind to Job seeking, Job seeking to Work, and so on. A bad night shows up in Sport and Mind; an interview shows up in Job seeking and Mind. Links are not limited to neighbours.',n:S,e:['e-x1','e-x2','e-x3','e-x4','e-x5']},
+{t:'Pulling info from another space',p:'Example: a task in BIDA can link to a note in Website and show the hours you logged in Sport this week. Each space stays its own folder, but any item can be pulled where you need it.',n:['n-bida','n-web','n-sport','n-work'],e:['e-x4','e-x5','e-h-bida','e-h-web']},
+{t:'Dive in: pick a space, pick a view',p:'From Home you open Job seeking. The Scope bar narrows to that space. You choose Kanban: applications by status. Same screen shape for every space.',n:['n-home','n-job','n-scope','n-kanban'],e:['e-h-job','e-sp-scope','e-sc-v']},
+{t:'Switch view, same data',p:'List, Kanban, Calendar and Gantt show the same tasks. Move a card to "Interview", and the calendar gets a block, the Gantt bar shifts, Home\'s next 3 updates.',n:['n-scope','n-store',...V],e:['e-sc-v','e-v-store']},
+{t:'Report: everything finished',p:'Done items from every space and view land in Report, with time spent and mood. That history feeds the insight on Home.',n:['n-rep','n-store','n-home'],e:['e-v-store','e-sp-scope']},
+{t:'The rule',p:'One data store. Spaces filter it, views display it, Home summarises it. Nothing is copied between pages, so nothing goes out of sync.',n:['n-home','n-scope','n-store',...S,...V],e:['e-sp-scope','e-sc-v','e-v-store','e-x1','e-x2','e-x3','e-x4','e-x5']}
+];
+let i=0,timer=null;const $=id=>document.getElementById(id),svg=$('map');
+$('dots').innerHTML=steps.map((_,k)=>`<i data-k="${k}"></i>`).join('');
+function show(k){i=(k+steps.length)%steps.length;const s=steps[i];
+ svg.classList.toggle('dim',s.n.length>0);
+ svg.querySelectorAll('.node,.edge').forEach(el=>el.classList.toggle('on',s.n.includes(el.id)||s.e.includes(el.id)));
+ $('ct').textContent=(i+1)+'. '+s.t;$('cp').textContent=s.p;
+ document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';}
+$('next').onclick=()=>{stop();show(i+1)};$('prev').onclick=()=>{stop();show(i-1)};
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';timer=setInterval(()=>show(i+1),4800)};
+$('dots').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){stop();show(+k)}};
+show(0);
+}
+</script>
+</main></body></html>

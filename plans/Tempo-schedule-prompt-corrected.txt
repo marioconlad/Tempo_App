@@ -1,0 +1,177 @@
+Tempo: schedule builder prompt (21 Dec 2026 to 30
+Apr 2027)
+Build a dated schedule from the plan below, using the existing app. Make targeted changes
+only. Do not refactor, restyle or touch anything not listed. Apply everything in a single pass.
+
+
+0. Data rules
+   Use the existing projects only: BIDA, Sport, General, German, Website, Job Seek. Never create a
+   project. Do not touch Mind. Mapping: job search -> JOB SEEK; German -> GERMAN; BIDA -> BIDA;
+   website, portfolio, coding and Tempo -> WEBSITE; admin, move, tax, travel, flat and MBA items ->
+   GENERAL.
+   Exception: every course (a class with its own sessions: Aviation Finance, Strategic Foresight,
+   Mastering Negotiations) gets its own project, created only if it does not exist yet. Course
+   tasks, deadlines and sessions go in that project. Everything else stays in the projects above.
+   Never change or delete existing tasks. A task whose project and title already exist is skipped.
+   Items with a date and time go on the calendar. Items marked "no date" or (TBC) go to the Backlog,
+   in the order listed.
+   Push reminder ON only for items marked [R].
+
+
+1. Context (for sensible scheduling)
+   I am in Italy until Tue 29 Dec 2026 (study and work remotely), back in Berlin from 29
+   Dec.
+   Employment at Therme ends around 28 Feb 2027 (notice period). Until then: Monday in
+   office, Tuesday to Friday home. After 28 Feb I have no job.
+   Part-time MBA at ESMT, graduation Sept 2027. Courses and exams are done in Dec
+   2026. Remaining: Aviation Finance, two electives, two trips.
+   Goal: an operations, program or project role at a dynamic tech, travel or fintech
+   company in Berlin (not a big bank). Build visible proof (one finished project plus a
+   website), improve business German, and talk to people.
+   Keep it light: max 5 tasks per day, max 3 deep-work blocks per day. Daily morning sport
+   or pool stays as it is.
+2. Fixed events (calendar, not movable)
+  Wed 2026-12-23: Agentur für Arbeit appointment [R] (time TBC)
+  Mon 2027-01-04: deadline, landlord must have received the Landgrafenstraße
+  termination letter [R]
+  Tuesdays 2027-01-12 to 2027-04-20, 13:30 to 15:30 Berlin time: Aviation Finance (UCD
+  Smurfit). No class on 9, 16 and 30 March. Create each session as an event.
+  Fri 2027-04-30: Aviation Finance project and learning journal due [R]
+  Sat 2027-03-06 to Sun 2027-03-14: Hong Kong block (HKUST Global Network Week,
+  Mon 8 to Fri 12 March). Dates tentative, flights not booked. Block the whole period as
+  "Travel".
+  Mon 2027-03-15 to Sun 2027-03-21: Aina (tenant at Simplonstraße) moves out, third
+  week of March.
+  Wed 2027-03-31: Landgrafenstraße lease ends [R]
+  Sat 2027-05-29 to Sun 2027-06-06: Seoul, International Study Field Trip (ESMT). Dates
+  tentative, not confirmed by ESMT. Block as one "Travel" block.
+  Electives Strategic Foresight (weekend format) and Mastering Negotiations, roughly Jan
+  to Mar: dates (TBC).
+  ESMT Career Fair in February: date (TBC).
+
+
+3. Rules for scheduling
+  Nothing new on the Travel blocks (Hong Kong, Seoul) except trip tasks.
+  Mon 15 Mar to Wed 31 Mar: only move and handover tasks.
+  Mornings after sport: German, then BIDA or the portfolio project. Midday or afternoon:
+  project work, applications, outreach. Tuesday afternoon is Aviation Finance.
+  Move and flat tasks: one fixed weekly block, Saturday morning, except dated deadlines.
+  Every Sunday: a 30-minute weekly review (what is done, what moves, next week's top
+  3).
+  Do not stack more than one hard deadline per day. If two collide, move the softer one to
+  the next free day.
+
+
+4. Tasks (Category | Title | Date | Note)
+
+JOB SEEK
+  JOB SEEK | Prepare Agentur appointment: 2 to 3 target job ads, the course I want
+  (Berufssprachkurs, German B2/C1), questions on notice-period rules | 2026-12-22 |
+  JOB SEEK | Agentur für Arbeit appointment: ask for Berufssprachkurs funding and
+  what else they fund | 2026-12-23 | [R]
+  JOB SEEK | Collect 30 job ads for my target role; count requirements (German level,
+  SQL, tools, SAP) | 2027-01-10 |
+  JOB SEEK | Choose ONE primary target role title and 8 target employers
+  (GetYourGuide, Raisin, Personio, Flatpay, Lufthansa Innovation Hub, JD.com, Trade
+  Republic, DHL) | 2027-01-12 |
+  JOB SEEK | Revise CV (impact of my work, plain everyday English, follow ESMT CDC
+  feedback) | 2027-01-08 |
+  JOB SEEK | Confirm January leave status with my manager at Therme | 2027-01-04 |
+  [R]
+  JOB SEEK | Request a qualified Arbeitszeugnis in writing | 2027-01-15 |
+  JOB SEEK | Complete the Arbeitslosmeldung online (employment ends about 28 Feb)
+  | 2027-01-29 | [R]
+  JOB SEEK | Informational conversations: 2 per week from 4 Jan. Warm first: ESMT
+  alumni, friend at GetYourGuide, SAP Fioneer contact, Raisin via CDC. Short message,
+  thank-you within 24 hours, log each one | recurring weekly from 2027-01-04 |
+  JOB SEEK | Applications: only well-matched roles, tailored, max 3 per week; review
+  on Sunday | recurring weekly from 2027-01-04 |
+  JOB SEEK | Register for ESMT Career Fair | (TBC) |
+  JOB SEEK | Follow up with everyone I met in Hong Kong | 2027-03-19 |
+  JOB SEEK | Follow up with everyone I met in Seoul | 2027-06-11 |
+  JOB SEEK | Optional: Scrum and Jira basics, only after the first portfolio project is
+  live | no date |
+
+
+GERMAN
+  GERMAN | If Berufssprachkurs is approved: enrol at the first available start | 2026-12-23
+  |
+  GERMAN | Daily 45 minutes of speaking and listening (Mon to Fri, mornings) | recurring
+  daily from 2026-12-21 |
+  GERMAN | Write one work email in German and get it checked | recurring weekly (Fri)
+  from 2027-01-08 |
+  GERMAN | Mock interview in German (monthly) | recurring monthly from 2027-02-05 |
+  GERMAN | Goal check: can I hold a 15-minute work conversation in German? | 2027-04-
+  02 |
+
+
+BIDA
+  BIDA | Finish BIDA (strong progress by 31 Dec, finish by 15 Jan) | 2027-01-15 | [R]
+
+
+WEBSITE (website, portfolio, Tempo)
+  WEBSITE | Website v1 structure: home, about, projects, CV, contact | 2026-12-21 | one
+  deliverable for the day
+  WEBSITE | Website v1 live (about, CV, placeholder for projects) | 2026-12-31 | [R]
+  WEBSITE | Choose portfolio project theme and dataset (aviation, travel or operations; linked
+  to target role) | 2027-01-08 |
+  WEBSITE | Project: data cleaning and SQL queries | 2027-01-22 |
+  WEBSITE | Project: Python analysis | 2027-02-05 |
+  WEBSITE | Project: Power BI dashboard | 2027-02-15 |
+  WEBSITE | Project: write the case study and publish it on the website | 2027-02-26 | [R]
+  WEBSITE | Write-up of the HKUST customer journey mapping workshop as a second
+  portfolio piece | 2027-04-16 |
+  WEBSITE | Tempo: rename and restyle, only after the first project is live | no date |
+
+
+GENERAL: admin and tax
+  GENERAL | Tax declaration (refund) in ELSTER; confirm the year | 2026-12-30 | [R]
+  GENERAL | Ask ASCAR FM for the Einzelwirtschaftsplan 2027 (unit WE 39) and set up
+  the monthly Hausgeld payment | 2026-12-30 |
+  GENERAL | Send Aina a written follow-up: early entry, third-week handover date, March
+  terms as signed. Ask her to reply "ok" | 2026-12-22 | [R]
+  GENERAL | Confirm landlord received the Landgrafenstraße termination | 2027-01-04 |
+  [R]
+
+
+GENERAL: MBA and travel
+  GENERAL | Confirm Fudan course certificate with the ESMT GNAM coordinator | 2027-
+  01-08 |
+  GENERAL | Check Aviation Finance assessment details (project and journal) in the
+  syllabus | 2027-01-15 |
+  GENERAL | Check status of other Global Network courses. Japanese Operations
+  Management (Mon and Thu 11:15 to 13:15 Berlin, 31 May to 12 Jul, mandatory
+  attendance) would clash with the first week of Seoul. Resolve before accepting | 2027-
+  01-15 | [R]
+  GENERAL | Book Hong Kong flights: arrive before Mon 8 Mar, leave after Fri 12 Mar;
+  decide on the Shenzhen extension | 2027-01-15 | [R]
+  GENERAL | Confirm Seoul dates with ESMT and book flights | 2027-01-31 |
+
+
+GENERAL: move (Landgrafenstraße to Simplonstraße)
+  GENERAL | Buy boxes; list kitchen, sofa and large furniture for sale | 2027-01-15 |
+  GENERAL | Start wrapping and boxing things I don't use daily (frames first) | 2027-01-18
+  |
+   GENERAL | Patch wall holes in empty rooms | 2027-02-06 |
+   GENERAL | Book movers and the Halteverbotszone permit | 2027-02-15 | [R]
+   GENERAL | Confirm cellar storage with Aina, then move first boxes | 2027-02-20 |
+   GENERAL | Book Bürgeramt appointment for the Anmeldung | 2027-02-22 |
+   GENERAL | Everything packed except bed and essentials; patch remaining walls | 2027-
+   02-28 | [R]
+   GENERAL | Written agreement with the co-tenant on repairs, deposit and kitchen
+   subsidy; arrange a Nachmieter if suggested | 2027-03-05 |
+   GENERAL | Simplonstraße handover with Aina: photos, meter readings, keys, deposit as
+   agreed | 2027-03-21 | [R]
+   GENERAL | Movers, then move in | 2027-03-24 | [R]
+   GENERAL | Landgrafenstraße: final clean, photos, meter readings, key handover | 2027-
+   03-30 | [R]
+   GENERAL | Anmeldung within 2 weeks of moving in (Wohnungsgeberbestätigung signed
+   by me as owner) | 2027-04-02 |
+   GENERAL | Change address: BKK firmus, banks, Zurich insurance, Agentur, ESMT,
+   ELSTER, Rundfunkbeitrag; post forwarding | 2027-04-12 |
+
+
+5. Output
+After applying, show a short summary: number of tasks added per category, number of
+calendar events created, and any item skipped as a duplicate. List any conflicts found (two
+hard deadlines on one day, tasks on a Travel block). Do not change anything else.
