@@ -691,7 +691,7 @@ export const NoteEditor: React.FC<{
       const n0 = sel0?.anchorNode;
       if (sel0 && n0 && n0.nodeType === Node.TEXT_NODE) {
         const upto = (n0.textContent || '').slice(0, sel0.anchorOffset);
-        const m = upto.match(/(^|\s)#([\p{L}\p{N}][\p{L}\p{N}_-]{0,29}(?:\(\*?\))?|[*=<>%+\/|&^~!(),;:\[\]-]{1,6})$/u); // words, COUNT(*), or SQL symbols like * = <> %
+        const m = upto.match(/(^|\s)#([\p{L}\p{N}][\p{L}\p{N}_-]{0,29}(?:\(\*?\))?|[*=<>%_+\/|&^~!(),;:\[\]-]{1,6})$/u); // words, COUNT(*), or SQL symbols like * = <> %
         if (m) {
           e.preventDefault();
           const word = m[2];
